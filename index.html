@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Proportional Explorer — Plotly Analytics Vibe-a-Thon</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Plotly.js (latest) -->
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+  <!-- SheetJS for client-side Excel parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+  <!-- Meta for social preview (optional) -->
+  <meta name="description" content="Interactive dashboard using Plotly.js — heatmap, treemap & sunburst with Excel import, filter sliders, export and dark mode.">
+</head>
+<body class="light" data-theme="light">
+  <header class="top-banner" role="banner">
+    <div class="container banner-inner">
+      <div class="brand">
+        <h1>Proportional Explorer</h1>
+        <p class="tagline">Interactive heatmaps & treemaps for proportional and hierarchical insight — Plotly Analytics Vibe-a-Thon</p>
+      </div>
+      <div class="header-actions" aria-hidden="false">
+        <button id="darkToggle" class="btn small" aria-pressed="false" title="Toggle dark / light mode">🌗 Dark</button>
+        <a class="btn small primary" href="#app" title="Go to app">Open Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="container main-grid" role="main">
+    <!-- Left control panel -->
+    <aside class="panel controls" aria-label="Controls">
+      <h2>Dataset & Controls</h2>
+
+      <label for="datasetSelect">Select dataset</label>
+      <select id="datasetSelect" aria-label="Select dataset">
+        <!-- Populated by JS -->
+      </select>
+
+      <label for="fileInput" class="file-label">Upload Excel (optional)</label>
+      <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" aria-label="Upload Excel or CSV">
+
+      <div class="control-row">
+        <label for="minValueSlider">Minimum value filter: <span id="minValueLabel">0</span></label>
+        <input id="minValueSlider" type="range" min="0" max="100000" step="1" value="0" aria-label="Minimum value filter">
+      </div>
+
+      <fieldset class="controls-row" aria-label="Chart options">
+        <legend>Charts</legend>
+        <label><input id="showHeatmap" type="checkbox" checked> Heatmap</label>
+        <label><input id="showTreemap" type="checkbox" checked> Treemap</label>
+        <label><input id="showSunburst" type="checkbox" checked> Sunburst</label>
+      </fieldset>
+
+      <div class="actions">
+        <button id="exportAll" class="btn" title="Export all charts as PNG">Export charts (PNG)</button>
+        <button id="downloadCSV" class="btn" title="Download aggregated CSV">Download data (CSV)</button>
+        <button id="copyLink" class="btn" title="Copy link to preserve current state">Copy share link</button>
+      </div>
+
+      <section class="insights" aria-live="polite">
+        <h3>AI-style Insights (simulated)</h3>
+        <div id="insightBox" class="insight-box">
+          Loading insights...
+        </div>
+      </section>
+
+      <footer class="controls-footer">
+        <small>Proportional Explorer • Plotly Analytics Vibe-a-Thon</small>
+      </footer>
+    </aside>
+
+    <!-- Right: charts -->
+    <section class="panel charts" aria-label="Charts area">
+      <div class="charts-grid">
+        <div id="heatmapCard" class="card chart-card" role="region" aria-label="Heatmap">
+          <div class="card-header">
+            <h3>Heatmap — proportional matrix</h3>
+            <div class="card-controls">
+              <button class="btn ghost btn-export" data-chart="heatmap">Save</button>
+            </div>
+          </div>
+          <div id="heatmap" class="plotly-plot" tabindex="0"></div>
+        </div>
+
+        <div id="treemapCard" class="card chart-card" role="region" aria-label="Treemap">
+          <div class="card-header">
+            <h3>Treemap — hierarchical proportions</h3>
+            <div class="card-controls">
+              <button class="btn ghost btn-export" data-chart="treemap">Save</button>
+            </div>
+          </div>
+          <div id="treemap" class="plotly-plot" tabindex="0"></div>
+        </div>
+
+        <div id="sunburstCard" class="card chart-card" role="region" aria-label="Sunburst">
+          <div class="card-header">
+            <h3>Sunburst — alternate hierarchy</h3>
+            <div class="card-controls">
+              <button class="btn ghost btn-export" data-chart="sunburst">Save</button>
+            </div>
+          </div>
+          <div id="sunburst" class="plotly-plot" tabindex="0"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="toast" id="toast" role="status" aria-live="polite" style="display:none"></aside>
+
+  <!-- Main JS -->
+  <script src="main.js"></script>
+</body>
+</html>
